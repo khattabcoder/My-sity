@@ -27,8 +27,9 @@ header{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 55
 .hero{position:relative;isolation:isolate}
 .hero img{filter:drop-shadow(0 14px 28px rgba(242,185,59,.45))}
 html{scroll-behavior:smooth}
-body{position:relative;isolation:isolate;overflow-x:hidden}
-.tiles{position:absolute;top:80px;left:50%;transform:translateX(-50%);width:760px;z-index:-1;display:grid;grid-template-columns:repeat(8,80px);gap:20px;justify-content:center;opacity:.28;-webkit-mask-image:linear-gradient(#000 60%,transparent);mask-image:linear-gradient(#000 60%,transparent)}
+html{overflow-x:hidden}
+body{position:relative;isolation:isolate}
+.tiles{position:absolute;top:80px;left:50%;transform:translateX(-50%);width:100vw;overflow:hidden;direction:ltr;z-index:-1;display:grid;grid-template-columns:repeat(8,80px);gap:20px;justify-content:center;opacity:.28;-webkit-mask-image:linear-gradient(#000 60%,transparent);mask-image:linear-gradient(#000 60%,transparent)}
 .tiles i{height:80px;border-radius:18px;background:linear-gradient(145deg,hsl(var(--h) 70% 55%),hsl(var(--h) 70% 30%))}
 .tiles i:nth-child(n+9):nth-child(-n+16),.tiles i:nth-child(n+25):nth-child(-n+32),.tiles i:nth-child(n+41):nth-child(-n+48),.tiles i:nth-child(n+57):nth-child(-n+64){translate:40px}
 .actions{display:flex;gap:8px}
