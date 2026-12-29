@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>APPGold</title>
+<style>
+:root{--bg:#0e1730;--card:#19254a;--text:#f5f7ff;--muted:#a9b4d6;--gold:#f2b93b}
+:root.light{--bg:#f4f6fc;--card:#fff;--text:#121a33;--muted:#515d80}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:-apple-system,Tahoma,sans-serif;line-height:1.7;max-width:640px;margin:auto;padding:16px 20px}
+header{display:flex;justify-content:space-between;align-items:center}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.25rem}
+svg{width:24px;height:24px}
+.brand svg{width:40px;height:40px}
+.hero{text-align:center;padding:40px 0}
+.hero>svg{width:128px;height:128px}
+h1{font-size:2rem;line-height:1.4;margin:20px 0 8px}
+h2{margin:32px 0 16px}
+p,small,footer{color:var(--muted)}
+button,.btn{background:var(--gold);color:#1c1400;border:0;border-radius:999px;padding:8px 20px;font:700 1rem sans-serif;text-decoration:none;cursor:pointer}
+.btn{display:inline-block;margin-top:20px}
+input{width:100%;padding:12px 16px;border-radius:12px;border:1px solid var(--muted);background:var(--card);color:var(--text);font-size:1rem}
+ul{list-style:none}
+li.app{display:flex;align-items:center;gap:12px;padding:14px 0;border-bottom:1px solid var(--card)}
+.app div{flex:1}
+.app small{display:block}
+ol{padding-inline-start:24px}
+footer{text-align:center;margin-top:40px}
+</style>
+</head>
+<body>
+<svg style="display:none">
+  <symbol id="star" viewBox="0 0 100 100"><circle cx="50" cy="50" r="48" fill="#19254a"/><path fill="#f2b93b" d="M50 14l10 24 26 2-20 17 6 26-22-14-22 14 6-26-20-17 26-2z"/></symbol>
+</svg>
+<header>
+  <div class="brand"><svg><use href="#star"/></svg>APPGold</div>
+  <button onclick="document.documentElement.classList.toggle('light')">المظهر</button>
+</header>
+<section class="hero">
+  <svg><use href="#star"/></svg>
+  <h1>تطبيقاتك المفضلة في مكان واحد</h1>
+  <p>اختر التطبيق ونزّله على آيفونك.</p>
+  <a class="btn" href="#apps">تصفح التطبيقات</a>
+</section>
+<section id="apps">
+  <h2>التطبيقات</h2>
+  <input type="search" placeholder="ابحث عن تطبيق" oninput="show(this.value)">
+  <ul id="list"></ul>
+  <p id="msg"></p>
+</section>
+<h2>طريقة الاستخدام</h2>
+<ol>
+  <li>ابحث عن التطبيق.</li>
+  <li>اضغط «تنزيل».</li>
+  <li>ثبّته بأداة مثل SideStore.</li>
+</ol>
+<footer>APPGold 2026</footer>
+<script>
+// أضف تطبيقاتك هنا
+const apps = [
+  {name:"تطبيقي الأول", info:"وصف قصير", link:""},
+  {name:"تطبيقي الثاني", info:"وصف قصير", link:""}
+];
+function show(q = "") {
+  const found = apps.filter(a => a.name.includes(q.trim()));
+  list.innerHTML = found.map(a => `<li class="app"><div><b>${a.name}</b><small>${a.info}</small></div><button onclick="get('${a.link}')">تنزيل</button></li>`).join("");
+  msg.textContent = found.length ? "" : "لا يوجد تطبيق بهذا الاسم.";
+}
+function get(link) {
+  if (link) location.href = link;
+  else msg.textContent = "لم يُضف الرابط بعد.";
+}
+show();
+</script>
+</body>
+</html>
