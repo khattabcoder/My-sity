@@ -9,9 +9,20 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header>
+<header id="top">
   <div class="brand"><img src="logo.svg" alt="">APPGold</div>
-  <button class="theme" id="theme" aria-label="تبديل المظهر">☀︎</button>
+  <div class="actions">
+    <button class="theme" id="theme" aria-label="تبديل المظهر">☀︎</button>
+    <button class="theme" id="menuBtn" aria-label="القائمة" aria-expanded="false">☰</button>
+  </div>
+  <nav id="menu" hidden>
+    <a href="#features"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/></svg>المميزات</a>
+    <a href="#top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5l5 5 5-5M4 20h16"/></svg>تثبيت تطبيق المتجر</a>
+    <hr>
+    <button data-page="privacy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6z"/></svg>الخصوصية والأمان</button>
+    <button data-page="about"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 100 18 9 9 0 000-18zM12 11v6M12 7h.01"/></svg>حول</button>
+    <button data-page="terms"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v14H6zM9 12h7M9 16h7"/></svg>الشروط والأحكام</button>
+  </nav>
 </header>
 <section class="hero">
   <img src="logo.svg" alt="شعار APPGold">
@@ -25,10 +36,13 @@
   <li><b>2</b>ثبّته على جهازك</li>
   <li><b>3</b>تصفح التطبيقات</li>
 </ol>
-<h2>ليش APPGold؟</h2>
-<div class="card"><span>⚡️</span><h3>سهل وسريع</h3><p>تصل لتطبيقك بخطوات قليلة.</p></div>
-<div class="card"><span>🛡️</span><h3>مصادر واضحة</h3><p>تعرف من وين جاي كل تطبيق.</p></div>
+<h2 id="features">كل ما تحتاجه</h2>
+<div class="card"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4a7 7 0 100 14 7 7 0 000-14zM20 20l-4-4"/></svg></span><h3>بحث سريع</h3><p>توصل للتطبيق الذي تريده بسهولة.</p></div>
+<div class="card"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6z"/></svg></span><h3>مصادر واضحة</h3><p>تعرف من وين جاي كل تطبيق.</p></div>
+<div class="card"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14A8 8 0 1110 4a7 7 0 0010 10z"/></svg></span><h3>ليلي ونهاري</h3><p>بدّل المظهر بضغطة واحدة.</p></div>
+<div class="card"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L5 14h6l-1 8 9-13h-6z"/></svg></span><h3>تحديثات مستمرة</h3><p>تطبيقات جديدة تنضاف أول بأول.</p></div>
 <footer>APPGold 2026</footer>
+<dialog id="page"><h3></h3><p></p><button class="btn">إغلاق</button></dialog>
 <script src="main.js"></script>
 </body>
 </html>
