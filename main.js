@@ -9,7 +9,7 @@ document.getElementById("theme").onclick = () =>
 // مربعات الخلفية (لاحقاً تبدلها بصور تطبيقاتك)
 const tiles = document.createElement("div");
 tiles.className = "tiles";
-for (let i = 0; i < 72; i++) {
+for (let i = 0; i < 60; i++) {
   const t = document.createElement("i");
   t.style.setProperty("--h", (i * 47) % 360);
   tiles.appendChild(t);
