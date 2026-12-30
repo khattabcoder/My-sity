@@ -72,3 +72,16 @@ h2{font-size:18px;margin:90px 0 30px}
 .card h3{font-size:14px}
 .card p{font-size:11px}
 footer{font-size:11px}
+
+/* الأزرار والخطوات */
+.theme,.btn,.steps b{-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:none;border:0}
+.theme{display:grid;place-items:center;background:none;color:#a9a9ae;border-radius:8px}
+:root.light .theme{color:#55555c}
+.theme:active{background:var(--card)}
+.theme svg{width:19px;height:19px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--btn)}
+.btn svg{width:19px}
+.steps{width:100%;justify-content:space-between;gap:6px}
+.steps li+li{flex:1}
+.steps li+li::before{flex:1;width:auto;min-width:10px;background:#3a3a3e}
+.steps b{background:#2a2a2e;color:#fff}
