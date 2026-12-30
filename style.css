@@ -194,3 +194,15 @@ footer{padding:50px 0 40px;font-size:12px;color:#8e8e93}
 .contact small{display:block;font-size:11px;color:#6e6e73}
 .warn{display:flex;gap:10px;padding:14px;margin-bottom:15px;border-radius:12px;border:1px solid rgba(240,160,50,.35);background:rgba(240,160,50,.11);font-size:12px;line-height:1.65}
 .warn svg{flex:none;width:18px;height:18px;color:#f59e2c}
+.tiles i{display:grid;place-items:center;color:#fff}
+.tiles i svg{width:24px;height:24px}
+.tiles i img{width:100%;height:100%;border-radius:11px;display:block}
+#list li>img{width:42px;height:42px;border-radius:10px}
+#list div{min-width:0}
+#list b,#list small{display:block;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;text-align:right}
+#list li>a{flex:none;padding:5px 14px;border-radius:99px;border:1px solid #f2b93b;color:#f2b93b;font-size:12px;text-decoration:none}
+
+/* الخلفية: صور التطبيقات فقط */
+.tiles{opacity:.55}
+.tiles i{background:#141416;overflow:hidden}
+:root.light .tiles i{background:#eeeef1}
