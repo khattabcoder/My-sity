@@ -85,3 +85,35 @@ footer{font-size:11px}
 .steps li+li{flex:1}
 .steps li+li::before{flex:1;width:auto;min-width:10px;background:#3a3a3e}
 .steps b{background:#2a2a2e;color:#fff}
+
+/* الحركة والتفاعل */
+.tiles{display:block;direction:ltr}
+.tiles[hidden],.view[hidden]{display:none}
+.tiles div{display:flex;gap:11px;width:max-content;margin-bottom:11px;animation:drift 40s linear infinite}
+.tiles div:nth-child(even){animation-direction:reverse}
+.tiles i{flex:none;width:45px}
+.tiles i:nth-child(n){translate:none}
+@keyframes drift{to{transform:translateX(-784px)}}
+#menu{transform-origin:top left;animation:pop .18s ease-out}
+@keyframes pop{from{opacity:0;transform:scale(.92)}}
+.view{animation:fade .25s ease}
+@keyframes fade{from{opacity:0}}
+.btn:active,.theme:active,.card:active{transform:scale(.96)}
+.btn,.theme,.card{transition:transform .2s,opacity .5s,translate .5s}
+.reveal{opacity:0;translate:0 24px}
+.reveal.seen{opacity:1;translate:0}
+.title{margin:36px 0 8px;font-size:22px}
+.sub,#count{text-align:center;font-size:12px}
+#count{text-align:start;margin-top:8px}
+#search{width:100%;margin-top:18px;padding:11px 14px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--text);font-size:16px}
+#chips{display:flex;gap:8px;overflow-x:auto;padding:12px 0}
+#chips button,#list button{flex:none;padding:6px 14px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--text);font:inherit;font-size:12px}
+#chips .on,#list button{color:#f2b93b;border-color:#f2b93b}
+#list{list-style:none}
+#list li{display:flex;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid var(--line)}
+#list i{width:42px;height:42px;border-radius:10px;background:linear-gradient(145deg,#ffdc73,#e08e0b)}
+#list div{flex:1;font-size:13px}
+#list small{display:block;color:var(--muted)}
+#sections{margin-top:22px}
+.back{display:block;width:max-content;margin:24px auto;padding:10px 20px;border-radius:12px;border:1px solid var(--line);color:var(--text);text-decoration:none;font-size:13px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
