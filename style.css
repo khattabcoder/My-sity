@@ -117,3 +117,14 @@ footer{font-size:11px}
 #sections{margin-top:22px}
 .back{display:block;width:max-content;margin:24px auto;padding:10px 20px;border-radius:12px;border:1px solid var(--line);color:var(--text);text-decoration:none;font-size:13px}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* الخطوات مثل الصورة */
+.steps{justify-content:center;gap:min(8px,1.8vw);font-size:min(11px,2.5vw);color:#6e6e73}
+.steps li{gap:min(8px,1.8vw)}
+.steps li+li{flex:none}
+.steps li+li::before{flex:none;width:min(20px,4.4vw);min-width:0;height:1px;background:#3a3a3e}
+.steps b{width:min(22px,5vw);height:min(22px,5vw);font-size:min(11px,2.5vw);background:#2c2c2e;color:#a1a1a6}
+:root.light .steps b{background:#e9e9ee;color:#55555c}
+.steps{width:calc(100% + 24px);margin-inline:-12px;gap:min(6px,1.3vw);font-size:min(10.5px,2.4vw)}
+.steps li{gap:min(6px,1.3vw)}
+.steps li+li::before{width:min(16px,3.6vw)}
