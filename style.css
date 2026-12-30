@@ -160,3 +160,27 @@ footer{padding:50px 0 40px;font-size:12px;color:#8e8e93}
 #home .card span svg{width:23px}
 #home .card h3{font-size:16px;line-height:22px}
 #home .card p{font-size:12.5px;line-height:19px;margin-top:4px}
+
+/* صفحة الخصوصية والأمان */
+.badge,.intro{display:none}
+.privacy .badge{display:flex;width:max-content;margin:35px auto 0;align-items:center;gap:6px;padding:3px 11px;border-radius:99px;background:rgba(47,123,246,.13);color:#2f7bf6;font-size:11px;font-weight:700}
+.badge svg{width:12px}
+.privacy .title{margin:12px 0 4px;font-size:26px}
+.privacy .intro{display:block;text-align:center}
+.intro p{font-size:13.5px}
+.intro small{display:block;margin-top:10px;font-size:11px;color:#6e6e73}
+.privacy #sections{margin:32px -7px 0}
+.privacy .card{padding:15px 15px 17px;border-radius:16px;margin-bottom:15px;background:#1c1c1e}
+:root.light .privacy .card{background:var(--card)}
+.privacy .head{display:flex;align-items:center;gap:11px;padding-bottom:12px;margin-bottom:15px;border-bottom:1px solid var(--line)}
+.privacy .head i{display:grid;place-items:center;flex:none;width:32px;height:32px;border-radius:10px;background:rgba(47,123,246,.12);color:#2f7bf6}
+.head svg{width:18px}
+.privacy .card h3{font-size:15.5px}
+.privacy .card p{font-size:12px;line-height:1.65;margin:0 0 11px}
+.privacy ul{list-style:none;color:var(--muted);font-size:12px;line-height:1.6}
+.privacy li{position:relative;padding-inline-start:15px}
+.privacy li+li{margin-top:9px}
+.privacy li::before{content:"";position:absolute;inset-inline-start:0;top:7px;width:5px;height:5px;border-radius:50%;background:#2f7bf6}
+.privacy li b{color:var(--text)}
+.privacy .back{font-size:13px;padding:11px 22px;background:#1c1c1e}
+:root.light .privacy .back{background:var(--card)}
