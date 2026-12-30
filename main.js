@@ -15,7 +15,7 @@ const apps = [
 
 // نصوص الصفحات
 const pages = {
-  about: ["حول المتجر", [["رؤيتنا", "متجر appGold يجمع تطبيقاتك في مكان واحد."], ["ما يميزنا", "تصميم بسيط وبحث سريع."], ["التواصل", "اكتب طريقة التواصل هنا."]]],
+  about: ["حول المتجر", []],
   privacy: ["الخصوصية والأمان", []],
   terms: ["الشروط والأحكام", [["الاستخدام", "اكتب الشروط هنا."]]]
 };
@@ -39,9 +39,23 @@ const privacy = [
     "هذه البيانات مطلوبة حصراً من قِبل نظام Apple لتسجيل جهازك وتوقيع الشهادات المناسبة له، ولا يتم بيعها أو مشاركتها مع أي جهة خارجية."]]
 ];
 const svg = d => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="${d}"/></svg>`;
-function showPrivacy() {
-  $("sections").innerHTML = privacy.map(([icon, t, intro, items], i) => `<div class="card"><div class="head"><i>${svg(icon)}</i><h3>${i + 1}. ${t}</h3></div>${intro ? `<p>${intro}</p>` : ""}<ul>${items.map(x => `<li>${x}</li>`).join("")}</ul></div>`).join("");
+function showDoc(data) {
+  $("sections").innerHTML = data.map(([icon, t, intro, items, extra = ""], i) => `<div class="card"><div class="head"><i>${svg(icon)}</i><h3>${i + 1}. ${t}</h3></div>${intro ? `<p>${intro}</p>` : ""}<ul>${items.map(x => `<li>${x}</li>`).join("")}</ul>${extra}</div>`).join("");
 }
+
+// صفحة حول المتجر
+const about = [
+  ["M12 3l2.8 5.7 6.2.9-4.5 4.4 1.1 6.2-5.6-3-5.6 3 1.1-6.2L3 9.6l6.2-.9z", "رؤيتنا ورسالتنا", "تم بناء متجر <b>appGold</b> لتقديم أفضل وأحدث تجربة ممكنة لمستخدمي نظام iOS. نوفر بيئة سحابية متطورة تتيح لك تثبيت تطبيقاتك المفضلة وتطبيقات البلس والأدوات الاحترافية مباشرة على جهازك دون الحاجة لجهاز كمبيوتر أو كسر حماية (Jailbreak).", [],
+    "<p>نلتزم بأعلى معايير الأمان وسرعة الإنجاز، مع تقديم واجهة مستخدم سلسة مصممة وفق أحدث إرشادات تصميم Apple لتمنحك شعور التطبيقات الأصلية.</p>"],
+  ["M4 5h7v14H4zM13 5h7v14h-7z", "ما الذي يميز متجر appGold؟", "", [
+    "<b>تكرار التطبيقات (Duplicate Apps):</b> إمكانية استنساخ التطبيقات بهويات مستقلة بالكامل، مما يتيح لك فتح أكثر من حساب في التطبيق نفسه وبشكل متزامن.",
+    "<b>التوقيع الفوري (Instant Signing):</b> خوارزمية توقيع وتثبيت سحابية فائقة السرعة تُعد تطبيقاتك في ثوانٍ معدودة.",
+    "<b>تخصيص كامل:</b> حرية تغيير أسماء التطبيقات وأيقوناتها ومعرفاتها (Bundle IDs) قبل التثبيت.",
+    "<b>مكتبة متجددة:</b> تشكيلة واسعة تضم أحدث تطبيقات التصميم، التواصل الاجتماعي بلس، ألعاب حصرية، وأدوات إنتاجية."]],
+  ["M12 3l7 3v6c0 4-3 7-7 9-4-2-7-5-7-9V6zM9 12l2 2 4-4", "التزامنا التام بالأمان والخصوصية", "نحن في appGold نعتبر خصوصيتك وأمان جهازك خطاً أحمر. تطبيقاتنا خالية تماماً من الخوادم الوسيطة، لا تجمع أي بيانات شخصية، ولا تتتبع نشاطك. كما يتم فحص الحزم بدقة لضمان خلوها من أي برمجيات ضارة.", []],
+  ["M9 4a4 4 0 100 8 4 4 0 000-8zM2 20c0-7 14-7 14 0M16 4.5a3.5 3.5 0 010 7M18 14.5c2.5.5 4 2.5 4 5.500", "فريق العمل والتواصل الرسمي", "فريقنا يعمل بشكل مستمر على صيانة وتحديث التطبيقات وإضافة كل ما هو جديد ومميز لخدمتكم:", [],
+    `<a class="contact" href="https://t.me/khattabdev" target="_blank" rel="noopener"><i><svg viewBox="0 0 24 24" fill="currentColor"><path d="M21 4L2.5 11.3l5.5 2 2 6 3-3.500 4.800 3.500zM9 13l8-5-6.500 6.500-.500 3z" fill-rule="evenodd"/></svg></i><span><b dir="ltr">@khattabdev</b><small>الإدارة والدعم الرسمي</small></span></a>`]
+];
 
 // زر المظهر
 const sun = $("theme").innerHTML;
@@ -112,8 +126,13 @@ function route() {
     const [title, list] = pages[name];
     document.querySelector("#info .title").textContent = title;
     $("sections").innerHTML = list.map(([t, d], i) => `<div class="card"><h3>${i + 1}. ${t}</h3><p>${d}</p></div>`).join("");
-    $("info").classList.toggle("privacy", name === "privacy");
-    if (name === "privacy") showPrivacy();
+    const doc = { privacy: [privacy, "سياسة الخصوصية ومعايير الأمان في appGold"], about: [about, "تعرف أكثر على منصة appGold ومميزاتها"] }[name];
+    $("info").classList.toggle("doc", !!doc);
+    if (doc) {
+      showDoc(doc[0]);
+      document.querySelector("#info .badge span").textContent = title;
+      document.querySelector("#info .intro p").textContent = doc[1];
+    }
   }
   scrollTo(0, 0);
 }
