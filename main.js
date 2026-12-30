@@ -5,13 +5,22 @@ $("download").onclick = () => {
   else $("msg").textContent = "رابط التحميل يُضاف قريباً.";
 };
 
-// تطبيقاتك: الاسم، التصنيف، الإصدار، الرابط
-const apps = [
-  { name: "تطبيق 1", cat: "أدوات", ver: "1.0", link: "" },
-  { name: "تطبيق 2", cat: "ألعاب", ver: "2.1", link: "" },
-  { name: "تطبيق 3", cat: "إنتاجية", ver: "1.4", link: "" },
-  { name: "تطبيق 4", cat: "ألعاب", ver: "3.0", link: "" }
-];
+// التطبيقات تُجلب من قوائم Apple الرسمية للأكثر تحميلاً
+const country = "iq"; // متجر العراق
+let apps = [];
+let loading = true;
+const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
+async function chart(genre) {
+  const res = await fetch(`https://itunes.apple.com/${country}/rss/topfreeapplications/limit=50${genre}/json`);
+  const data = await res.json();
+  return [].concat(data.feed.entry || []).map(x => ({
+    name: x["im:name"].label,
+    dev: x["im:artist"].label,
+    cat: x.category.attributes["im:id"] === "6014" ? "ألعاب" : "تطبيقات",
+    icon: x["im:image"].at(-1).label,
+    link: x.id.label
+  }));
+}
 
 // نصوص الصفحات
 const pages = {
@@ -104,7 +113,6 @@ for (let r = 0; r < 6; r++) {
   const row = document.createElement("div");
   for (let i = 0; i < 28; i++) {
     const t = document.createElement("i");
-    t.style.setProperty("--h", ((r * 5 + i % 14) * 47) % 360);
     row.appendChild(t);
   }
   tiles.appendChild(row);
@@ -114,12 +122,12 @@ document.body.prepend(tiles);
 // قائمة التطبيقات
 let cat = "الكل";
 function showApps() {
-  const q = $("search").value.trim();
-  const found = apps.filter(a => (cat === "الكل" || a.cat === cat) && a.name.includes(q));
-  $("count").textContent = found.length + " تطبيق";
-  $("list").innerHTML = found.map(a => `<li><i></i><div><b>${a.name}</b><small>${a.cat} • v${a.ver}</small></div><button data-link="${a.link}">عرض</button></li>`).join("");
+  const q = $("search").value.trim().toLowerCase();
+  const found = apps.filter(a => (cat === "الكل" || a.cat === cat) && a.name.toLowerCase().includes(q));
+  $("count").textContent = loading ? "جارِ التحميل..." : apps.length ? found.length + " تطبيق" : "تعذر تحميل القائمة، حدّث الصفحة.";
+  $("list").innerHTML = found.map(a => `<li><img src="${esc(a.icon)}" alt="" loading="lazy"><div><b dir="auto">${esc(a.name)}</b><small>${a.cat} • ${esc(a.dev)}</small></div><a href="${esc(a.link)}" target="_blank" rel="noopener">عرض</a></li>`).join("");
 }
-["الكل", ...new Set(apps.map(a => a.cat))].forEach(c => {
+["الكل", "ألعاب", "تطبيقات"].forEach(c => {
   const b = document.createElement("button");
   b.textContent = c;
   b.className = c === cat ? "on" : "";
@@ -131,13 +139,18 @@ function showApps() {
   $("chips").appendChild(b);
 });
 $("search").oninput = showApps;
-$("list").onclick = e => {
-  const b = e.target.closest("button");
-  if (!b) return;
-  if (b.dataset.link) location.href = b.dataset.link;
-  else b.textContent = "قريباً";
-};
 showApps();
+Promise.allSettled([chart(""), chart("/genre=6014")]).then(results => {
+  const all = results.flatMap(r => r.status === "fulfilled" ? r.value : []);
+  apps = [...new Map(all.map(a => [a.link, a])).values()];
+  loading = false;
+  showApps();
+  // أيقونات حقيقية في الخلفية المتحركة
+  if (apps.length >= 14) tiles.querySelectorAll("i").forEach((t, n) => {
+    const a = apps[(Math.floor(n / 28) * 14 + n % 14) % apps.length];
+    t.innerHTML = `<img src="${esc(a.icon)}" alt="">`;
+  });
+});
 
 // التنقل بين الصفحات
 function route() {
