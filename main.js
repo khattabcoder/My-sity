@@ -100,3 +100,34 @@ const watcher = new IntersectionObserver(items => items.forEach(x => {
   if (x.isIntersecting) x.target.classList.add("seen");
 }));
 document.querySelectorAll("#home .card").forEach(c => { c.classList.add("reveal"); watcher.observe(c); });
+
+// خلفية الأيقونات خلف البطاقات حتى يظهر الملمس الزجاجي
+const glass = document.createElement("div");
+glass.className = "glass";
+const cards = document.querySelectorAll("#home .card");
+cards[0].before(glass);
+glass.append(...cards);
+const behind = tiles.cloneNode(true);
+behind.hidden = false;
+[...behind.children].forEach(row => behind.appendChild(row.cloneNode(true)));
+glass.prepend(behind);
+
+// زر البطاقة يصعد عند الضغط، وينزل عند الضغط على زر بطاقة أخرى
+const icons = glass.querySelectorAll(".card span");
+icons.forEach(icon => {
+  icon.setAttribute("role", "button");
+  icon.tabIndex = 0;
+  icon.setAttribute("aria-label", icon.parentElement.querySelector("h3").textContent);
+  icon.setAttribute("aria-pressed", "false");
+  icon.onclick = () => {
+    const up = !icon.classList.contains("up");
+    icons.forEach(x => {
+      const on = x === icon && up;
+      x.classList.toggle("up", on);
+      x.setAttribute("aria-pressed", on);
+    });
+  };
+  icon.onkeydown = e => {
+    if (e.key === "Enter" || e.key === " ") { e.preventDefault(); icon.click(); }
+  };
+});
