@@ -146,12 +146,10 @@ footer{padding:50px 0 40px;font-size:12px;color:#8e8e93}
 #menu hr{margin:4px 8px}
 #menuBtn[aria-expanded="true"]{background:var(--card)}
 
-/* الملمس الزجاجي داخل قسم البطاقات فقط */
+/* بطاقات زجاجية، والخلفية خلف العنوان والبطاقة الأولى فقط */
 .glass{position:relative;isolation:isolate}
-.glass .tiles{top:0;bottom:0;opacity:.5;-webkit-mask-image:linear-gradient(transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(transparent,#000 8%,#000 92%,transparent)}
-.glass .card{background:color-mix(in srgb,var(--card) 84%,transparent);border:1px solid rgba(150,150,160,.2);border-radius:16px;-webkit-backdrop-filter:blur(24px) saturate(160%);backdrop-filter:blur(24px) saturate(160%)}
-.glass .card span{width:44px;height:44px;border-radius:12px;background:rgba(128,128,136,.18);color:var(--text)}
-
-/* رفع زر البطاقة عند الضغط: زر واحد مرفوع فقط */
-.glass .card span{cursor:pointer;-webkit-tap-highlight-color:transparent;transition:translate .25s,background-color .25s,box-shadow .25s}
-.glass .card span.up{translate:0 -10px;background:rgba(150,150,160,.34);box-shadow:0 12px 18px rgba(0,0,0,.45)}
+.glass .tiles{top:-56px;height:336px;opacity:.5;-webkit-mask-image:linear-gradient(transparent,#000 15%,#000 60%,transparent);mask-image:linear-gradient(transparent,#000 15%,#000 60%,transparent)}
+.glass .card{background:color-mix(in srgb,var(--card) 84%,transparent);border:1px solid rgba(150,150,160,.2);border-radius:16px;-webkit-backdrop-filter:blur(24px) saturate(160%);backdrop-filter:blur(24px) saturate(160%);cursor:pointer;-webkit-tap-highlight-color:transparent}
+.glass .card span{width:44px;height:44px;border-radius:12px;background:rgba(128,128,136,.18)}
+/* البطاقة المضغوطة تصعد */
+.glass .card.up{translate:0 -10px;box-shadow:0 16px 28px rgba(0,0,0,.45)}
