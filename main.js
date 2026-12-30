@@ -101,18 +101,8 @@ const watcher = new IntersectionObserver(items => items.forEach(x => {
 }));
 document.querySelectorAll("#home .card").forEach(c => { c.classList.add("reveal"); watcher.observe(c); });
 
-// خلفية الأيقونات خلف العنوان والبطاقة الأولى
-const cards = document.querySelectorAll("#home .card");
-const glass = document.createElement("div");
-glass.className = "glass";
-const heading = $("features");
-heading.before(glass);
-glass.append(heading, ...cards);
-const behind = tiles.cloneNode(true);
-behind.hidden = false;
-glass.prepend(behind);
-
 // بطاقة واحدة مرفوعة: الضغط على بطاقة ثانية ينزل الأولى
+const cards = document.querySelectorAll("#home .card");
 cards.forEach(card => card.onclick = () => {
   const up = !card.classList.contains("up");
   cards.forEach(x => x.classList.toggle("up", x === card && up));
